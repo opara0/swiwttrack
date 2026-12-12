@@ -235,12 +235,12 @@
                     <!-- Status and tracking ID -->
                     <div class="flex flex-wrap items-center gap-3 pb-5 border-b border-slate-100">
                         <div class="flex flex-wrap items-center gap-3">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200/80 text-[#E63917] text-xs font-semibold tracking-wide uppercase" id="status-pill">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs font-semibold tracking-wide uppercase" id="status-pill">
                                 <span class="relative flex h-2 w-2">
-                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#E63917]"></span>
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                                 </span>
-                                <span id="status-pill-text">Package Shipped • Gatesville, TX</span>
+                                <span id="status-pill-text">Package Enroute • Main ocean crossing routes to the US Gulf Coast</span>
                             </div>
 
                             <!-- Tracking ID Pill with Copy Button -->
@@ -305,7 +305,7 @@
                         </div>
                         <div>
                             <h2 class="font-display text-base sm:text-lg font-bold text-slate-900">Shipment Route Overview</h2>
-                            <p class="text-xs text-slate-500" id="map-subtitle">Syria</p>
+                            <p class="text-xs text-slate-500" id="map-subtitle">Main ocean crossing routes to the US Gulf Coast • Dec 6–10, 2026</p>
                         </div>
                     </div>
 
@@ -553,13 +553,20 @@
             },
             {
                 id: 4,
+                title: 'Package enroute',
+                timestamp: 'Dec 6–10, 2026',
+                subtext: 'Main ocean crossing routes to the US Gulf Coast',
+                icon: 'ship'
+            },
+            {
+                id: 5,
                 title: 'Out for delivery',
                 timestamp: 'Pending carrier scan',
                 subtext: 'Heading to 117 Northern Avenue',
                 icon: 'navigation'
             },
             {
-                id: 5,
+                id: 6,
                 title: 'Delivered',
                 timestamp: 'Pending Handover',
                 subtext: 'Signed handover to Lilibeth Villamor',
@@ -567,7 +574,7 @@
             }
         ];
 
-        let currentStage = 3;
+        let currentStage = 4;
 
         function renderStepper(activeStep) {
             const container = document.getElementById('stepper-container');
@@ -582,8 +589,8 @@
             `;
 
             trackingSteps.forEach((step, index) => {
-                const isCompleted = step.id < activeStep || (activeStep === 5 && step.id === 5);
-                const isActive = step.id === activeStep && activeStep !== 5;
+                const isCompleted = step.id < activeStep || (activeStep === 6 && step.id === 6);
+                const isActive = step.id === activeStep && activeStep !== 6;
 
                 let circleClasses = '';
                 let iconName = step.icon;
@@ -595,10 +602,10 @@
                     iconName = 'check';
                     badgeHtml = `<span class="inline-block text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md mt-1">${step.timestamp}</span>`;
                 } else if (isActive) {
-                    circleClasses = 'bg-[#E63917] text-white shadow-lg shadow-orange-600/30 ring-4 ring-orange-100';
+                    circleClasses = 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/30 ring-4 ring-emerald-100';
                     badgeHtml = `
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#E63917] bg-orange-50 border border-orange-200/80 px-2.5 py-0.5 rounded-md mt-1">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#E63917] animate-ping"></span>
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded-md mt-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
                             ${step.timestamp}
                         </span>
                     `;
@@ -616,7 +623,7 @@
                         ${!isLast ? `<div class="md:hidden absolute left-6 top-12 bottom-[-24px] w-0.5 ${mobileLineColor}"></div>` : ''}
 
                         <div class="relative shrink-0">
-                            ${isActive ? '<span class="absolute inset-0 rounded-2xl bg-[#E63917] animate-pulse-ring"></span>' : ''}
+                            ${isActive ? '<span class="absolute inset-0 rounded-2xl bg-emerald-500 animate-pulse-ring"></span>' : ''}
                             <div class="relative w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-300 ${circleClasses}">
                                 <i data-lucide="${iconName}" class="w-5 h-5"></i>
                             </div>
@@ -646,8 +653,9 @@
                 1: { pill: 'Order Confirmed • Manifest Logged', pos: 'translate(130, 225)' },
                 2: { pill: 'Order Processed • 3 Items Sealed', pos: 'translate(130, 225)' },
                 3: { pill: 'Package Shipped • Gatesville, TX', pos: 'translate(295, 180)' },
-                4: { pill: 'Out for Delivery • Gatesville, TX', pos: 'translate(465, 218)' },
-                5: { pill: 'Delivered • Signed by Lilibeth Villamor', pos: 'translate(665, 295)' }
+                4: { pill: 'Package Enroute • Main ocean crossing routes to the US Gulf Coast', pos: 'translate(465, 218)' },
+                5: { pill: 'Out for Delivery • Gatesville, TX', pos: 'translate(465, 218)' },
+                6: { pill: 'Delivered • Signed by Lilibeth Villamor', pos: 'translate(665, 295)' }
             };
 
             const cfg = stageConfigs[stage];
